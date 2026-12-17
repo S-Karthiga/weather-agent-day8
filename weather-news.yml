@@ -1,0 +1,42 @@
+name: Weather and News Mail
+
+on:
+  schedule:
+    # Starts 15 minutes early; main.py waits and sends at TARGET_TIMES
+    - cron: "15 6 * * *"    # mail at 06:30 IST
+      timezone: "Asia/Kolkata"
+    - cron: "15 17 * * *"   # mail at 17:30 IST
+      timezone: "Asia/Kolkata"
+  workflow_dispatch:        # adds the manual "Run workflow" button
+    inputs:
+      preview:
+        description: "Print the report in the log without sending mail"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weather-news-mail
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Fetch and send
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: python main.py ${{ inputs.preview && '--preview' || '' }}

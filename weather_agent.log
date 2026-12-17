@@ -47,3 +47,9 @@
 [2026-12-16 18:27:26] INFO  Trigger fired at 18:27:26.000
 [2026-12-16 18:27:45] INFO  Mail sent to sjkarthi03@gmail.com, karthicse2k25@gmail.com
 [2026-12-16 18:27:46] INFO  Next mail at 2026-12-17 18:27:26 IST
+[2026-12-17 11:35:05] ERROR sender Gmail address not provided; Gmail App Password not provided; receiver address(es) not provided or invalid
+[2026-12-17 11:41:10] ERROR sender Gmail address not provided; Gmail App Password not provided; receiver address(es) not provided or invalid
+[2026-12-17 11:46:21] INFO  Gmail SMTP login OK
+[2026-12-17 11:46:41] INFO  Fetching weather from Open-Meteo
+[2026-12-17 11:46:44] INFO  Fetching news
+[2026-12-17 11:46:52] INFO  Mail sent to karthicse2k25@gmail.com
